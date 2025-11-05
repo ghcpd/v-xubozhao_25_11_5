@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-7.4.3, pluggy-1.6.0
+rootdir: E:\Bug Bash\11_5\Claude-Haiku-4.5
+plugins: cov-4.1.0
+collected 24 items
+
+test_math_utils.py ........................                              [100%]
+
+---------- coverage: platform win32, python 3.11.9-final-0 -----------
+Name            Stmts   Miss  Cover   Missing
+---------------------------------------------
+math_utils.py       6      0   100%
+---------------------------------------------
+TOTAL               6      0   100%
+Coverage HTML written to dir htmlcov
+
+
+============================= 24 passed in 0.43s ==============================
