@@ -2,30 +2,61 @@
 """
 Math Utility Functions
 """
-
 def add(a, b):
-    """
-    Adds two numbers and returns the result.
+    """Add two numeric values and return their sum as a float.
+
+    This function accepts ints, floats, or numeric strings (e.g. "3.5").
 
     Parameters:
-        a (str): first number as a string.
-        b (str): second number as a string.
+        a (int | float | str): First addend. If a string, it must represent a number.
+        b (int | float | str): Second addend. If a string, it must represent a number.
+
     Returns:
-        float: the sum of both numbers as float.
+        float: The numeric sum of ``a`` and ``b``.
+
+    Raises:
+        TypeError: If either argument cannot be converted to a number.
+
+    Examples:
+        >>> add(2, 3)
+        5.0
+        >>> add("2", "3.5")
+        5.5
     """
-    return a + b  # incorrect behavior, should cast to numeric
+    try:
+        a_num = float(a)
+        b_num = float(b)
+    except (TypeError, ValueError) as exc:
+        raise TypeError("Both a and b must be numbers or numeric strings") from exc
+    return a_num + b_num
 
 
 def divide(a, b):
-    """
-    Divides two numbers and returns the quotient.
+    """Divide two numeric values and return a floating-point quotient.
 
     Parameters:
-        a (int): dividend
-        b (int): divisor
+        a (int | float): Dividend.
+        b (int | float): Divisor.
+
     Returns:
-        int: integer division result (rounded down)
+        float: The result of ``a / b``.
+
+    Raises:
+        ValueError: If ``b`` is zero.
+        TypeError: If inputs are not numeric.
+
+    Notes:
+        The function returns a float (even when both inputs are integers).
+
+    Examples:
+        >>> divide(5, 2)
+        2.5
     """
-    if b == 0:
-        raise ValueError("Division by zero not allowed")
-    return a / b  # actually returns float, not int
+    try:
+        a_num = float(a)
+        b_num = float(b)
+    except (TypeError, ValueError) as exc:
+        raise TypeError("Both a and b must be numeric") from exc
+    if b_num == 0:
+        raise ValueError("Division by zero is not allowed")
+    return a_num / b_num
