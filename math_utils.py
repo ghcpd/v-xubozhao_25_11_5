@@ -1,31 +1,76 @@
-
 """
 Math Utility Functions
 """
 
-def add(a, b):
+from typing import Union
+
+NumberLike = Union[int, float, str]
+
+
+def _to_float(value: NumberLike) -> float:
     """
-    Adds two numbers and returns the result.
+    Convert a value to float if possible.
 
     Parameters:
-        a (str): first number as a string.
-        b (str): second number as a string.
+        value (int|float|str): A numeric value or a string that represents a number.
+
     Returns:
-        float: the sum of both numbers as float.
+        float: The converted float value.
+
+    Raises:
+        ValueError: If the value cannot be converted to float.
     """
-    return a + b  # incorrect behavior, should cast to numeric
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"Value {value!r} is not a valid number")
 
 
-def divide(a, b):
+def add(a: NumberLike, b: NumberLike) -> float:
     """
-    Divides two numbers and returns the quotient.
+    Add two numbers and return the result as a float.
 
     Parameters:
-        a (int): dividend
-        b (int): divisor
+        a (int|float|str): First addend as a number or numeric string.
+        b (int|float|str): Second addend as a number or numeric string.
+
     Returns:
-        int: integer division result (rounded down)
+        float: Sum of the two inputs.
+
+    Examples:
+        >>> add(2, 3)
+        5.0
+        >>> add(2, "3")
+        5.0
     """
-    if b == 0:
+    a_val = _to_float(a)
+    b_val = _to_float(b)
+    return a_val + b_val
+
+
+def divide(a: NumberLike, b: NumberLike) -> float:
+    """
+    Divide two numbers and return the quotient as a float.
+
+    Parameters:
+        a (int|float|str): Dividend as a number or numeric string.
+        b (int|float|str): Divisor as a number or numeric string.
+
+    Returns:
+        float: Division result as a float.
+
+    Raises:
+        ValueError: If divisor is zero or inputs are not numeric.
+
+    Examples:
+        >>> divide(5, 2)
+        2.5
+        >>> divide("10", "2")
+        5.0
+    """
+    a_val = _to_float(a)
+    b_val = _to_float(b)
+
+    if b_val == 0:
         raise ValueError("Division by zero not allowed")
-    return a / b  # actually returns float, not int
+    return a_val / b_val
